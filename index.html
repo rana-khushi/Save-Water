@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Water</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4fbff;
+    color:#222;
+    transition:0.4s;
+}
+
+.dark{
+    background:#081b29;
+    color:white;
+}
+
+header{
+    background:linear-gradient(135deg,#0077b6,#00b4d8);
+    color:white;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#caf0f8;
+}
+
+.toggle{
+    background:white;
+    color:#0077b6;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero{
+    height:90vh;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    flex-direction:column;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    max-width:700px;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    background:#00b4d8;
+    color:white;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#0077b6;
+}
+
+.section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+    color:#0077b6;
+}
+
+.dark .section-title{
+    color:#90e0ef;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.dark .card{
+    background:#102c3d;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#0077b6;
+}
+
+.counter-section{
+    background:#0077b6;
+    color:white;
+    padding:70px 10%;
+}
+
+.counters{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    text-align:center;
+    gap:30px;
+}
+
+.counter h2{
+    font-size:55px;
+}
+
+.counter p{
+    font-size:18px;
+}
+
+.community{
+    text-align:center;
+}
+
+input,textarea{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+textarea{
+    height:120px;
+}
+
+.submit-btn{
+    margin-top:20px;
+    background:#0077b6;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+footer{
+    background:#023047;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:45px;
+}
+
+nav{
+    display:none;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">💧 Save Water</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#facts">Facts</a>
+<a href="#tips">Tips</a>
+<a href="#community">Community</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<button class="toggle" onclick="toggleDark()">Dark Mode</button>
+</header>
+
+<section class="hero" id="home">
+<h1>Save Water</h1>
+<p>
+Water is life. Every drop matters. Join us in protecting our rivers,
+oceans, lakes, and future generations.
+</p>
+
+<button class="btn" onclick="scrollToTips()">Explore Tips</button>
+</section>
+
+<section class="section" id="facts">
+
+<h2 class="section-title">Amazing Water Facts</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌍 71% Earth is Water</h3>
+<p>
+But only 1% is drinkable for humans.
+</p>
+</div>
+
+<div class="card">
+<h3>🚿 Save 20 Liters</h3>
+<p>
+Turning off the tap while brushing can save up to 20 liters daily.
+</p>
+</div>
+
+<div class="card">
+<h3>💧 Water Crisis</h3>
+<p>
+More than 2 billion people lack access to clean drinking water.
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="counter-section">
+
+<div class="counters">
+
+<div class="counter">
+<h2 id="count1">0</h2>
+<p>Liters Saved</p>
+</div>
+
+<div class="counter">
+<h2 id="count2">0</h2>
+<p>People Joined</p>
+</div>
+
+<div class="counter">
+<h2 id="count3">0</h2>
+<p>Communities Helped</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="tips">
+
+<h2 class="section-title">Water Saving Tips</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🚰 Fix Leaks</h3>
+<p>
+A dripping tap wastes thousands of liters yearly.
+</p>
+</div>
+
+<div class="card">
+<h3>🪣 Use Buckets</h3>
+<p>
+Use buckets instead of long showers to save water.
+</p>
+</div>
+
+<div class="card">
+<h3>🌱 Water Plants Smartly</h3>
+<p>
+Water plants early morning or evening to reduce evaporation.
+</p>
+</div>
+
+<div class="card">
+<h3>🚗 Wash Cars Efficiently</h3>
+<p>
+Use a bucket instead of a running hose.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section community" id="community">
+
+<h2 class="section-title">Share Your Water Saving Idea</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+
+<textarea id="idea" placeholder="Write your idea here..."></textarea>
+
+<button class="submit-btn" onclick="saveIdea()">Submit Idea</button>
+
+<div id="ideasList" style="margin-top:40px;"></div>
+
+</section>
+
+<section class="section" id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="card">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button class="submit-btn">Send Message</button>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Save Water Campaign | Designed Offline Website</p>
+</footer>
+
+<script>
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+function scrollToTips(){
+    document.getElementById("tips").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function animateCounter(id,target){
+    let count=0;
+    let speed=target/100;
+
+    let interval=setInterval(()=>{
+        count+=speed;
+
+        if(count>=target){
+            count=target;
+            clearInterval(interval);
+        }
+
+        document.getElementById(id).innerText=Math.floor(count);
+    },20);
+}
+
+animateCounter("count1",50000);
+animateCounter("count2",1200);
+animateCounter("count3",85);
+
+function saveIdea(){
+
+    let name=document.getElementById("name").value;
+    let idea=document.getElementById("idea").value;
+
+    if(name==="" || idea===""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let ideas=JSON.parse(localStorage.getItem("waterIdeas")) || [];
+
+    ideas.push({
+        name:name,
+        idea:idea
+    });
+
+    localStorage.setItem("waterIdeas",JSON.stringify(ideas));
+
+    displayIdeas();
+
+    document.getElementById("name").value="";
+    document.getElementById("idea").value="";
+
+    alert("Idea Submitted Successfully!");
+}
+
+function displayIdeas(){
+
+    let ideas=JSON.parse(localStorage.getItem("waterIdeas")) || [];
+
+    let html="";
+
+    ideas.forEach(item=>{
+
+        html+=`
+        <div class="card" style="margin-top:20px;text-align:left;">
+            <h3>${item.name}</h3>
+            <p>${item.idea}</p>
+        </div>
+        `;
+    });
+
+    document.getElementById("ideasList").innerHTML=html;
+}
+
+displayIdeas();
+
+</script>
+
+</body>
+</html>
